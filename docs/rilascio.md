@@ -25,4 +25,4 @@ Da fare **solo dopo** che i test di `docs/test.md` hanno dato esito positivo.
 
 ## Rollback
 
-Lanciare `sql/originale/prod_dwh.sp_Update_IncrementalImport_Dim.sql` sostituendo `CREATE procedure` con `ALTER procedure`. La modifica non tocca tabelle né dati, quindi il rollback è solo il ripristino del codice.
+Lanciare `sql/rollback/rollback_sp_Update_IncrementalImport_Dim.sql` così com'è (è l'originale con `ALTER` al posto di `CREATE`). La modifica non tocca tabelle né dati, quindi il rollback è solo il ripristino del codice.

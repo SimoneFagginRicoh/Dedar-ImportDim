@@ -49,7 +49,8 @@ Leggere la tabella sorgente **una volta sola**, copiarla in una tabella temporan
 
 | Percorso | Contenuto |
 |---|---|
-| `sql/originale/prod_dwh.sp_Update_IncrementalImport_Dim.sql` | procedura attuale, come estratta da SSMS il 16/12/2026 (serve anche per il rollback) |
+| `sql/originale/prod_dwh.sp_Update_IncrementalImport_Dim.sql` | procedura attuale, come estratta da SSMS il 16/12/2026 |
+| `sql/rollback/rollback_sp_Update_IncrementalImport_Dim.sql` | rollback pronto da lanciare: l'originale con `ALTER` al posto di `CREATE` |
 | `sql/modifica/prod_dwh.sp_Update_IncrementalImport_Dim.sql` | procedura modificata (`ALTER`), da rilasciare dopo i test |
 | `sql/test/01…06, 99` | test su copie, senza toccare la produzione |
 | `sql/diagnostica/diagnostica_import_dim.sql` | query usate il 16/12 per capire dove era ferma |
