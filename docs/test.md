@@ -31,7 +31,7 @@ Il 04 va lanciato **quando ADF non sta ricaricando lo Stage**: le due procedure 
 
 ## Esito atteso
 
-- **02**: per ogni dimensione lo SQL inizia con `SELECT * INTO #stg FROM <schema>.<tabella>` UPDATE/INSERT leggono da `#stg` e il batch termina con `DROP TABLE IF EXISTS #stg`. Nessun errore. (PRINT tronca a 4000 caratteri: per le dimensioni con molte colonne la coda, compresa la `DROP`, può mancare nella stampa; succede anche oggi per l'INSERT.)
+- **02**: per ogni dimensione lo SQL inizia con `SELECT * INTO #stg FROM <schema>.<tabella>`, UPDATE/INSERT leggono da `#stg` e il batch termina con `DROP TABLE IF EXISTS #stg`. Nessun errore. (PRINT tronca a 4000 caratteri: per le dimensioni con molte colonne la coda, compresa la `DROP`, può mancare nella stampa; succede anche oggi per l'INSERT.)
 - **04**: per DimSalesHeaderOrder la modificata impiega sensibilmente meno della attuale. Quanto meno non è noto: il 16/12 non era misurabile quanto delle 2 ore fosse UPDATE e quanto INSERT. Per le piccole la differenza è nulla o di pochi secondi (possono anche essere leggermente più lente, per il passaggio in tempdb).
 - **05**: `righe_orig = righe_test` e `solo_in_orig = solo_in_test = 0` per tutte e 4.
   Il confronto usa solo le colonne che la procedura scrive (quelle della sorgente): eventuali chiavi generate dal DWH sono escluse.
