@@ -102,9 +102,10 @@ BEGIN
 	'INSERT INTO [prod_log].[Log_Procedure] ([ProcedureName],[TableName],[StartTime]) VALUES (''sp_Update_IncrementalImport_Dim'',''' , @tabledestination , ''', getdate())')
 
 	-- SF 20261216 lettura unica dello Stage: la copia in #stg va in testa allo stesso batch dinamico di UPDATE e INSERT,
-	--             così la tabella temporanea è visibile a entrambi e viene eliminata a fine EXEC
+	--             così la tabella temporanea è visibile a entrambi. In fondo al batch la DROP esplicita di #stg
+	--             (se il batch va in errore prima, SQL Server la elimina comunque a fine EXEC)
 	-- [prima del 20261216] SET @sql = @SQlUpdate +char(13)+@SQlInsert +char(13)+ @sqlInsertLog
-	SET @sql = @SQlCopy +char(13)+ @SQlUpdate +char(13)+@SQlInsert +char(13)+ @sqlInsertLog
+	SET @sql = @SQlCopy +char(13)+ @SQlUpdate +char(13)+@SQlInsert +char(13)+ @sqlInsertLog +char(13)+ 'DROP TABLE #stg'
 	IF @Debug = 1
 		PRINT(@sql)
 	ELSE

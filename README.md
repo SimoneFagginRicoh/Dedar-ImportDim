@@ -24,7 +24,7 @@ Leggere la tabella sorgente **una volta sola**, copiarla in una tabella temporan
 
 - File: `sql/modifica/prod_dwh.sp_Update_IncrementalImport_Dim.sql` (`ALTER`). Le righe originali sono lasciate commentate con `[prima del 20261216]` e ogni punto cambiato ha sopra un commento `SF 20261216 lettura unica dello Stage: …`.
 - Logica invariata: stesse colonne (prese da `INFORMATION_SCHEMA.COLUMNS` della sorgente), stesso join su `Hash_PK`, stesso UPDATE di tutte le colonne sulle righe esistenti e INSERT delle mancanti, stessa riga di log, stessi parametri. Cambia solo **da dove** leggono UPDATE e INSERT.
-- `#stg` viene creata in testa allo stesso batch dinamico di UPDATE e INSERT (un solo `EXEC(@sql)`), quindi è visibile a entrambi e sparisce a fine esecuzione.
+- `#stg` viene creata in testa allo stesso batch dinamico di UPDATE e INSERT (un solo `EXEC(@sql)`), quindi è visibile a entrambi; in fondo al batch c'è un `DROP TABLE #stg` esplicito (se il batch si interrompe prima per errore, SQL Server la elimina comunque a fine `EXEC`).
 
 ### Perché è sicura (ragionamenti fatti il 16/12)
 
