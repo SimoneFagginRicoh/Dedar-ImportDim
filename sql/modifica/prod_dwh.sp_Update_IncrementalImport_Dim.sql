@@ -1,4 +1,4 @@
-/* prod_dwh.sp_Update_IncrementalImport_Dim - versione modificata (proposta del 16/12/2026, NON ancora rilasciata)
+/* prod_dwh.sp_Update_IncrementalImport_Dim - versione modificata
    Unica modifica: la tabella sorgente viene letta una volta sola in #stg. Vedi README.md e docs/rilascio.md.
    Le righe originali sono commentate con [prima del 20261216]; la versione completa originale è in sql/originale/. */
 SET ANSI_NULLS ON
