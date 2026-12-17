@@ -105,7 +105,7 @@ BEGIN
 	--             così la tabella temporanea è visibile a entrambi. In fondo al batch la DROP esplicita di #stg
 	--             (se il batch va in errore prima, SQL Server la elimina comunque a fine EXEC)
 	-- [prima del 20261216] SET @sql = @SQlUpdate +char(13)+@SQlInsert +char(13)+ @sqlInsertLog
-	SET @sql = @SQlCopy +char(13)+ @SQlUpdate +char(13)+@SQlInsert +char(13)+ @sqlInsertLog +char(13)+ 'DROP TABLE #stg'
+	SET @sql = @SQlCopy +char(13)+ @SQlUpdate +char(13)+@SQlInsert +char(13)+ @sqlInsertLog +char(13)+ 'DROP TABLE IF EXISTS #stg'
 	IF @Debug = 1
 		PRINT(@sql)
 	ELSE
